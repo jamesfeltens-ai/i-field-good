@@ -48,6 +48,9 @@ class Runtime:
     """area pointer -> panels drawn there last time."""
     interact_windows: set[int] = field(default_factory=set)
     """windows that run the mouse-interaction modal operator."""
+    slider_sig: tuple | None = None
+    """parameters the sweep sliders were last defined for (props.define_sliders)."""
+    n_sliders: int = 0
     enum_keep: dict = field(default_factory=dict)
     """Blender needs dynamic enum strings kept alive on the Python side."""
 

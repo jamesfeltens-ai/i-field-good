@@ -48,10 +48,25 @@ def settings(addon):
 
 def test_dataset_fills_axes(addon, settings):
     assert [a.name for a in settings.axes] == ["a", "b"]
-    items = addon.props._axis_value_items(settings.axes[1], bpy.context)
-    assert [i[1] for i in items] == ["1.88", "2.82", "3.76"]
-    settings.axes[1].value = "2"
+    settings.axes[1].index = 2
     assert addon.props.current_index(settings) == (0, 2)
+
+
+def test_sliders_snap_to_sweep_values(addon, settings):
+    assert addon.props.sliders_match(settings)
+    rna = settings.bl_rna.properties
+    assert (rna["sweep_0"].hard_min, rna["sweep_0"].hard_max) == pytest.approx((3.76, 7.52))
+    assert rna["sweep_1"].name == "b"
+    assert settings.sweep_0 == pytest.approx(3.76)
+    settings.sweep_0 = 6.0  # between 5.64 and 7.52 -> 5.64
+    assert settings.axes[0].index == 1
+    assert settings.sweep_0 == pytest.approx(5.64)
+    settings.sweep_1 = 100.0  # clamped to the range, then snapped
+    assert addon.props.current_index(settings) == (1, 2)
+    settings.sweep_1 = 3.76 - 0.94  # exactly one step down
+    assert settings.axes[1].index == 1
+    settings.sweep_0 = 5.64 + 0.5  # less than a step: stays
+    assert settings.axes[0].index == 1
 
 
 def test_bad_path_reports_error(addon):
@@ -64,9 +79,9 @@ def test_bad_path_reports_error(addon):
 
 
 def test_pins_keep_their_colour(addon, settings):
-    settings.axes[0].value = "1"
+    settings.axes[0].index = 1
     assert bpy.ops.ifg.pin_run() == {"FINISHED"}
-    settings.axes[0].value = "2"
+    settings.axes[0].index = 2
     bpy.ops.ifg.pin_run()
     assert [(p.key, p.label, p.color) for p in settings.pinned] == [
         ("1,0", "a=5.64, b=1.88", 1),
@@ -74,7 +89,7 @@ def test_pins_keep_their_colour(addon, settings):
     ]
     assert bpy.ops.ifg.pin_run() == {"CANCELLED"}  # already pinned
     bpy.ops.ifg.unpin_run(index=0)
-    settings.axes[0].value = "0"
+    settings.axes[0].index = 0
     bpy.ops.ifg.pin_run()
     # slot 1 is free again, but the next new pin continues the cycle; slot 2 stays
     assert sorted(p.color for p in settings.pinned) == [2, 3]
@@ -88,7 +103,7 @@ def test_markers_snap_to_samples(addon, settings):
 
 
 def test_reload_keeps_selection(addon, settings):
-    settings.axes[0].value = "2"
+    settings.axes[0].index = 2
     bpy.ops.ifg.pin_run()
     assert bpy.ops.ifg.reload_dataset() == {"FINISHED"}
     assert addon.props.current_index(settings) == (2, 0)
@@ -154,8 +169,8 @@ def _draw(addon, settings, plot, monkeypatch, hover=None):
 def test_draw_plot(addon, settings, monkeypatch):
     plot = addon.operators.plots._new_plot(settings, "2_1")
     assert plot.image is not None and plot.ports == (2, 1)
-    settings.axes[0].value = "0"
-    settings.axes[1].value = "2"  # the square guide, S21 = -35.6 dB at 60 GHz
+    settings.axes[0].index = 0
+    settings.axes[1].index = 2  # the square guide, S21 = -35.6 dB at 60 GHz
     bpy.ops.ifg.add_marker(freq_ghz=60.0)
     rec, panels = _draw(addon, settings, plot, monkeypatch, hover=(400.0, 400.0))
 

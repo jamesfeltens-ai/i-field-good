@@ -5,8 +5,10 @@ import pytest
 
 from i_field_good.plot import (
     Mapping,
+    display_decimals,
     format_tick,
     freq_window,
+    nearest_index,
     nice_limits,
     nice_step,
     run_label,
@@ -110,3 +112,16 @@ def test_freq_window():
     f = np.array([50.0, 55.0, 60.0, 65.0, 70.0])
     assert f[freq_window(f, 54.0, 65.0)].tolist() == [55.0, 60.0, 65.0]
     assert f[freq_window(f, 0.0, 100.0)].tolist() == f.tolist()
+
+
+def test_nearest_index():
+    v = np.array([3.76, 5.64, 7.52])
+    assert nearest_index(v, 6.0) == 1
+    assert nearest_index(v, -100.0) == 0
+    assert nearest_index(v, 7.0) == 2
+
+
+def test_display_decimals():
+    assert display_decimals(np.array([3.75, 3.755, 3.76])) == 3
+    assert display_decimals(np.array([1.0, 2.0])) == 2
+    assert display_decimals(np.array([1 / 3])) == 6

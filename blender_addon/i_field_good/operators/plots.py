@@ -1,4 +1,4 @@
-"""Plot windows: create, show in an area, close, and mouse interaction.
+"""Plot panes and windows: create, show in an area, close, and mouse interaction.
 
 A plot is bound to an area through a small placeholder image: the Image Editor
 showing that image draws the plot. This survives saving and reopening the file.
@@ -48,6 +48,69 @@ def ensure_interaction(window) -> None:
         with bpy.context.temp_override(window=window, area=area, region=region):
             bpy.ops.ifg.plot_interact("INVOKE_DEFAULT")
         return
+
+
+def _window_region(area):
+    return next((r for r in area.regions if r.type == "WINDOW"), None)
+
+
+def _split(context, area, direction: str, factor: float):
+    """Split ``area`` and return the new area, or None if Blender refused."""
+    screen = context.window.screen
+    before = {a.as_pointer() for a in screen.areas}
+    with context.temp_override(
+        window=context.window, screen=screen, area=area, region=_window_region(area)
+    ):
+        bpy.ops.screen.area_split(direction=direction, factor=factor)
+    return next((a for a in screen.areas if a.as_pointer() not in before), None)
+
+
+class IFG_OT_new_plot_pane(bpy.types.Operator):
+    """Add an S-parameter plot as a pane of this window: the first one to the right
+    of the 3D Viewport, further ones stacked below the last plot"""
+
+    bl_idname = "ifg.new_plot_pane"
+    bl_label = "New Plot Pane"
+    sparam: EnumProperty(name="S-parameter", items=props.sparam_items)
+
+    @classmethod
+    def poll(cls, context):
+        return context.window is not None
+
+    def execute(self, context):
+        window = context.window
+        plots = list(_plot_areas(window))
+        if plots:
+            # split the lowest plot pane; with factor 0.5 the new area is the bottom half
+            target = min((a for a, _r, _p in plots), key=lambda a: a.y)
+            direction, factor = "HORIZONTAL", 0.5
+        else:
+            views = [a for a in window.screen.areas if a.type == "VIEW_3D"]
+            if context.area is not None and context.area.type == "VIEW_3D":
+                target = context.area
+            elif views:
+                target = max(views, key=lambda a: a.width * a.height)
+            else:
+                target = max(window.screen.areas, key=lambda a: a.width * a.height)
+            # factor > 0.5 puts the new area on the right, (1 - factor) of the width
+            direction, factor = "VERTICAL", 0.6
+        try:
+            area = _split(context, target, direction, factor)
+        except RuntimeError as exc:
+            area = None
+            self.report({"WARNING"}, str(exc))
+        if area is None:
+            self.report({"WARNING"}, "The area is too small to split; try a new window instead")
+            return {"CANCELLED"}
+        plot = _new_plot(context.scene.ifg, self.sparam)
+        area.type = "IMAGE_EDITOR"
+        space = area.spaces.active
+        space.image = plot.image
+        space.show_region_toolbar = False
+        space.show_region_tool_header = False
+        ensure_interaction(window)
+        state.redraw_plots()
+        return {"FINISHED"}
 
 
 class IFG_OT_new_plot_window(bpy.types.Operator):
@@ -214,6 +277,7 @@ def _on_load_post(*_args):
 
 
 classes = (
+    IFG_OT_new_plot_pane,
     IFG_OT_new_plot_window,
     IFG_OT_show_plot_here,
     IFG_OT_close_plot,

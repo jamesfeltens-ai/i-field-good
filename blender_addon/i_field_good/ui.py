@@ -68,9 +68,19 @@ class IFG_PT_sweep(bpy.types.Panel):
     def draw(self, context):
         settings = context.scene.ifg
         layout = self.layout
+        data = state.loaded(settings)
+        params = data.dataset.manifest.parameters
         col = layout.column(align=True)
-        for axis in settings.axes:
-            col.prop(axis, "value", text=axis.name)
+        ready = props.sliders_match(settings)
+        if not ready:  # properties can't be defined while drawing: do it right after
+            props.define_sliders_soon()
+        for k, axis in enumerate(settings.axes):
+            values = params[k].values if k < len(params) else ()
+            if len(values) > 1 and ready:
+                col.prop(settings, props.slider_prop(k), text=axis.name, slider=True)
+            elif len(values):
+                v = float(values[min(axis.index, len(values) - 1)])
+                col.label(text=f"{axis.name}: {v:g}")
         layout.operator("ifg.pin_run", icon="PINNED")
         if settings.pinned:
             box = layout.box()
@@ -116,9 +126,11 @@ class IFG_PT_plots(bpy.types.Panel):
         settings = context.scene.ifg
         layout = self.layout
         row = layout.row(align=True)
-        row.operator("ifg.new_plot_window", text="New S11 Window").sparam = "1_1"
-        row.operator("ifg.new_plot_window", text="New S21 Window").sparam = "2_1"
-        layout.operator_menu_enum("ifg.new_plot_window", "sparam", text="New Plot Window...")
+        row.operator("ifg.new_plot_pane", text="Add S11", icon="GRAPH").sparam = "1_1"
+        row.operator("ifg.new_plot_pane", text="Add S21", icon="GRAPH").sparam = "2_1"
+        row = layout.row(align=True)
+        row.operator_menu_enum("ifg.new_plot_pane", "sparam", text="Add Pane")
+        row.operator_menu_enum("ifg.new_plot_window", "sparam", text="New Window")
         for plot in settings.plots:
             box = layout.box()
             head = box.row()

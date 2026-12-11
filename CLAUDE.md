@@ -144,7 +144,9 @@ Update the status column as milestones land.
   several frequencies), field grid and box are chosen in the macro dialog.
 - Fields are exported for every run (decided Dec 2026); revisit if disk use hurts.
 - STL: all solids, one file each.
-- Plot editor (decided Dec 2026): one S_ij per plot window, dB above phase; phase wrapped
+- Plot editor (decided Dec 2026): one S_ij per plot, opened as a pane of the main window
+  (separate window optional), dB above phase; sweep parameters picked with sliders that
+  snap to the simulated values; phase wrapped
   by default; matplotlib look for now (gruvbox theme maybe later).
 - Sample datasets: `tests/data/waveguide_sweep_2/` (1-D sweep, 3 runs) and
   `tests/data/waveguide_sweep_4/` (2-D 3×3 sweep, E/H at 60/65 GHz, most field files

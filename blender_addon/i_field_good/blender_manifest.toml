@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "i_field_good"
-version = "0.1.0"
+version = "0.1.1"
 name = "i-field-good"
 tagline = "CST sweep results in Blender: S-parameter plots and fields"
 maintainer = "James"

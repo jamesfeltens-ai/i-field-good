@@ -32,7 +32,7 @@ class IFG_OT_reload_dataset(bpy.types.Operator):
             k < n for k, n in zip(keep, data.dataset.shape, strict=True)
         ):
             for axis, k in zip(settings.axes, keep, strict=True):
-                axis.value = str(k)
+                axis.index = k
             for key, label, color, show in pins:
                 pin = settings.pinned.add()
                 pin.key, pin.label, pin.color, pin.show = key, label, color, show

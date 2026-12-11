@@ -156,3 +156,16 @@ def freq_window(freq: np.ndarray, lo: float, hi: float) -> slice:
     start = int(np.searchsorted(freq, lo, side="left"))
     stop = int(np.searchsorted(freq, hi, side="right"))
     return slice(start, stop)
+
+
+def nearest_index(values: np.ndarray, v: float) -> int:
+    """Index of the value closest to ``v`` (values in any order; first one wins a tie)."""
+    return int(np.argmin(np.abs(np.asarray(values, dtype=np.float64) - v)))
+
+
+def display_decimals(values: np.ndarray, max_decimals: int = 6) -> int:
+    """Fewest decimals (>= 2) that show every value exactly, e.g. 3.755 -> 3."""
+    for d in range(2, max_decimals + 1):
+        if np.allclose(np.round(values, d), values, rtol=0, atol=1e-12):
+            return d
+    return max_decimals
