@@ -106,8 +106,9 @@ Rules:
 - `parameters` lists the sweep axes in order. The full grid has
   `len(values_a) × len(values_b)` runs; `index` is the position on each axis.
   The format allows any number of axes (1 to n), not only two.
-- Values are in the units given in `units` (CST model units). The core converts
-  them to SI.
+- Values are exactly as in CST's parameter list. The core keeps them unconverted,
+  because a parameter can be a length, an angle or unitless. Frequencies, field
+  coordinates and STL coordinates *are* converted to SI using `units`.
 - Run folders are named by a counter (`r0000`), not by parameter values, so
   float formatting never ends up in paths.
 - `status` is `pending | running | done | failed`. `running` in a `run.json` means the

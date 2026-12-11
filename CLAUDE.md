@@ -33,6 +33,7 @@ He tests Blender/CST behaviour on his own machine and reports back.
 
 ```
 src/blendwave/            core (no bpy)
+  units.py                CST unit names -> SI factors
   model.py                FieldData: axes (x,y,z), E complex (nx,ny,nz,3), freq_hz, units
   sweep.py                SweepDataset: parameter axes, run table, S-parameter cube
   sparams.py              dB, phase (wrapped/unwrapped), group delay, slicing the cube
@@ -112,9 +113,9 @@ and S-parameter plots in Blender are as important as the E-field.
 
 | #  | Goal                                                                  | Status |
 |----|-----------------------------------------------------------------------|--------|
-| M0 | Skeleton, pyproject, pytest/ruff, CI, exchange-format spec            | todo   |
-| M1 | CST macro: (a, b) grid sweep, per-run export of Touchstone, STL, E/H field, manifest; resumable; dialog UI | in progress |
-| M2 | Core: manifest + Touchstone reader, SweepDataset, S cube, dB/phase    | todo   |
+| M0 | Skeleton, pyproject, pytest/ruff, CI, exchange-format spec            | done   |
+| M1 | CST macro: (a, b) grid sweep, per-run export of Touchstone, STL, E/H field, manifest; resumable; dialog UI | done (time domain, box, resume, STOP untested) |
+| M2 | Core: manifest + Touchstone reader, SweepDataset, S cube, dB/phase    | done (no .npz cache yet: 9 Touchstone files parse in ms) |
 | M3 | Blender plot editor: \|S\| dB and phase vs f, pick (a, b), overlay runs, markers | todo   |
 | M4 | Plot editor II: S vs a / b at fixed f, (a, b) heatmap at fixed f, export PNG/CSV | todo   |
 | M5 | E-field parser + FieldData; Blender import of point cloud + STL for selected run, \|E\| colouring | todo   |
