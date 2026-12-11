@@ -19,7 +19,7 @@
 Option Explicit
 
 Const FORMAT_VERSION As Integer = 1
-Const MACRO_VERSION As String = "0.1.2"
+Const MACRO_VERSION As String = "0.1.3"
 
 ' ---- dialog settings as text (persisted in the .ini file) ----
 Dim sPar1 As String, sStart1 As String, sStop1 As String, sPts1 As String
@@ -443,13 +443,13 @@ Function ValidateSettings() As Boolean
 	gAxisName(0) = sPar1
 	gAxisN(0) = CInt(Val(sPts1))
 	If gAxisN(0) < 1 Then msg = msg & "Parameter 1: points must be at least 1." & vbCrLf
-	If gAxisN(0) = 1 And ParseNum(sStart1) <> ParseNum(sStop1) Then msg = msg & "Parameter 1: with 1 point, start and stop must be equal." & vbCrLf
+	msg = msg & CheckRange("Parameter 1", sStart1, sStop1, gAxisN(0))
 	If sPar2 <> "" Then
 		gNAxes = 2
 		gAxisName(1) = sPar2
 		gAxisN(1) = CInt(Val(sPts2))
 		If gAxisN(1) < 1 Then msg = msg & "Parameter 2: points must be at least 1." & vbCrLf
-		If gAxisN(1) = 1 And ParseNum(sStart2) <> ParseNum(sStop2) Then msg = msg & "Parameter 2: with 1 point, start and stop must be equal." & vbCrLf
+		msg = msg & CheckRange("Parameter 2", sStart2, sStop2, gAxisN(1))
 		If sPar2 = sPar1 Then msg = msg & "Parameter 1 and 2 must be different." & vbCrLf
 	End If
 
@@ -508,6 +508,36 @@ Function ValidateSettings() As Boolean
 	End If
 	BuildRuns
 	ValidateSettings = True
+End Function
+
+' Checks start / stop / points of one sweep axis; returns "" or error lines.
+Function CheckRange(label As String, sA As String, sB As String, n As Integer) As String
+	Dim m As String
+	m = ""
+	If Not IsNumText(sA) Then m = m & label & ": start is not a number." & vbCrLf
+	If Not IsNumText(sB) Then m = m & label & ": stop is not a number." & vbCrLf
+	If m = "" Then
+		If n = 1 And ParseNum(sA) <> ParseNum(sB) Then m = m & label & ": with 1 point, start and stop must be equal." & vbCrLf
+		If n > 1 And ParseNum(sA) = ParseNum(sB) Then m = m & label & ": start and stop are equal, so all " & n & " points would be the same. Change stop, or set points to 1." & vbCrLf
+	End If
+	CheckRange = m
+End Function
+
+' True if s is a plain number ("2.8", "2,8", "-1e-3"); Val() alone would turn "" or "abc" into 0.
+Function IsNumText(s As String) As Boolean
+	Dim t As String, i As Long, c As String, digits As Boolean
+	t = Replace(Trim(s), ",", ".")
+	If t = "" Then Exit Function
+	digits = False
+	For i = 1 To Len(t)
+		c = Mid(t, i, 1)
+		If c >= "0" And c <= "9" Then
+			digits = True
+		ElseIf InStr("+-.eE", c) = 0 Then
+			Exit Function
+		End If
+	Next
+	IsNumText = digits
 End Function
 
 Function MonitorName(q As String, f As Double) As String
