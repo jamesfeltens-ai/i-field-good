@@ -137,5 +137,7 @@ Update the status column as milestones land.
 - Fields are exported for every run (decided Dec 2026); revisit if disk use hurts.
 - STL: all solids, one file each.
 - Plot editor details: which S_ij by default, phase wrapped vs unwrapped, dark/light theme
-- Sample dataset: first real macro output (small sweep, e.g. 2×2, coarse grid) goes
-  into `tests/data/`
+- Sample dataset: `tests/data/waveguide_sweep_2/` (real 1-D sweep, 3 runs, fields
+  thinned out). Still wanted: a 2-D (a, b) sweep, a time-domain run, an H-field export.
+- Macro features not yet tested in CST: time-domain solver, 2-D sweep, H-field,
+  export box, resume after interruption, STOP file.

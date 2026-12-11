@@ -1,0 +1,20 @@
+{
+  "id": "r0001",
+  "index": [1],
+  "values": {"a": 3.755},
+  "status": "done",
+  "started": "2026-12-11T15:29:46",
+  "finished": "2026-12-11T15:30:02",
+  "duration_s": 16,
+  "files": {
+    "sparams": "sparams.s2p",
+    "geometry": [
+      {"solid": "waveguide:waveguide_shell", "material": "PEC", "file": "geometry/waveguide_waveguide_shell.stl"}
+    ],
+    "fields": [
+      {"quantity": "E", "monitor": "e-field (f=60)", "frequency": 60, "excitation": "1", "tree_item": "2D/3D Results\\E-Field\\e-field (f=60) [1]", "file": "efield_f60_1.txt"},
+      {"quantity": "E", "monitor": "e-field (f=60)", "frequency": 60, "excitation": "2", "tree_item": "2D/3D Results\\E-Field\\e-field (f=60) [2]", "file": "efield_f60_2.txt"}
+    ]
+  },
+  "warnings": []
+}

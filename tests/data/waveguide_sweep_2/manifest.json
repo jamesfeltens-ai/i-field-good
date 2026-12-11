@@ -1,0 +1,21 @@
+{
+  "format": "blendwave-sweep",
+  "format_version": 1,
+  "macro_version": "0.1.1",
+  "updated": "2026-12-11T15:30:19",
+  "project": "waveguide.cst",
+  "units": {"length": "mm", "frequency": "GHz"},
+  "solver": "frequency_domain",
+  "parameters": [
+    {"name": "a", "values": [3.75, 3.755, 3.76]}
+  ],
+  "field_monitors": [
+    {"quantity": "E", "name": "e-field (f=60)", "frequency": 60}
+  ],
+  "field_grid": {"mode": "fixed_number", "nx": 60, "ny": 30, "nz": 120, "box": null},
+  "runs": [
+    {"id": "r0000", "index": [0], "values": {"a": 3.75}, "status": "done"},
+    {"id": "r0001", "index": [1], "values": {"a": 3.755}, "status": "done"},
+    {"id": "r0002", "index": [2], "values": {"a": 3.76}, "status": "done"}
+  ]
+}

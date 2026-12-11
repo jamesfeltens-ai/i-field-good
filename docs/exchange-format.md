@@ -51,7 +51,7 @@ happens in the core (`src/blendwave/`), so it is tested with plain pytest.
   "macro_version": "0.1.0",
   "updated": "2026-12-11T14:03:00",
   "project": "wr12_waveguide.cst",
-  "units": {"length": "mm", "frequency": "GHz"},
+  "units": {"length": "mm", "frequency": "GHz", "stl_length": "m"},
   "solver": "time_domain",
   "parameters": [
     {"name": "a", "values": [2.8, 3, 3.2, 3.4]},
@@ -123,8 +123,10 @@ Rules:
   Note: CST still writes `R 50` in the option line and says in a comment
   (`! S-Parameters are not renormalized. Unphysical impedance of 50 ...`) that the
   value is meaningless. The reader must not renormalise to 50 Ω.
-- **STL**: one file per solid, exported with `ScaleToUnit`, i.e. in model units; the
-  scale comes from `manifest.units.length`. The material per solid is in `run.json`,
+- **STL**: one file per solid, ASCII STL. CST's `ScaleToUnit True` writes it in
+  **metres**, not model units (confirmed with CST 2026); the unit is recorded in
+  `manifest.units.stl_length`. Readers use that, never `units.length`, for STL.
+  Datasets from macro 0.1.1 lack the key; treat a missing `stl_length` as `"m"`. The material per solid is in `run.json`,
   so Blender can style metal and dielectric differently.
 - **Field ASCII** (E and H handled the same way): CST 2026 export on a fixed-number
   grid (`nx × ny × nz`) with columns such as `x y z ExRe ExIm EyRe EyIm EzRe EzIm`

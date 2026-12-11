@@ -19,7 +19,7 @@
 Option Explicit
 
 Const FORMAT_VERSION As Integer = 1
-Const MACRO_VERSION As String = "0.1.1"
+Const MACRO_VERSION As String = "0.1.2"
 
 ' ---- dialog settings as text (persisted in the .ini file) ----
 Dim sPar1 As String, sStart1 As String, sStop1 As String, sPts1 As String
@@ -921,7 +921,7 @@ Function ExportStl(fullName As String, target As String) As String
 		With STL
 			.Reset
 			.FileName target
-			.ScaleToUnit True
+			.ScaleToUnit True   ' confirmed CST 2026: STL is then written in metres
 			.Write
 		End With
 		If Err.Number <> 0 Then e = e & " / " & Err.Description
@@ -999,7 +999,7 @@ Sub WriteManifest
 		"  ""macro_version"": " & JsonStr(MACRO_VERSION) & "," & vbCrLf & _
 		"  ""updated"": " & JsonStr(IsoNow()) & "," & vbCrLf & _
 		"  ""project"": " & JsonStr(gProjName & ".cst") & "," & vbCrLf & _
-		"  ""units"": {""length"": " & JsonStr(gLenUnit) & ", ""frequency"": " & JsonStr(gFreqUnit) & "}," & vbCrLf & _
+		"  ""units"": {""length"": " & JsonStr(gLenUnit) & ", ""frequency"": " & JsonStr(gFreqUnit) & ", ""stl_length"": ""m""}," & vbCrLf & _
 		"  ""solver"": " & JsonStr(sSolver) & "," & vbCrLf & _
 		"  ""parameters"": [" & vbCrLf & _
 		"    {""name"": " & JsonStr(gAxisName(0)) & ", ""values"": [" & ValuesList(gVals0) & "]}"

@@ -54,7 +54,7 @@ a small model and send back:
    or Blender (units!).
 6. Any error box, with its exact text and the line number the editor shows.
 
-Status of the CST calls, from James' first test (CST 2026, macro 0.1.0):
+Status of the CST calls, from James' tests (CST 2026, macros 0.1.0 and 0.1.1):
 
 | What | Call used | Status |
 |------|-----------|--------|
@@ -65,7 +65,7 @@ Status of the CST calls, from James' first test (CST 2026, macro 0.1.0):
 | solver run | `FDSolver.Start` | works; `Solver.Start` (time domain) untested |
 | Touchstone | `TOUCHSTONE.Write` (adds `.s2p`, writes MA format, GHz) | works |
 | solids | `Solid.GetNumberOfShapes`, `Solid.GetNameOfShapeFromIndex` | works |
-| STL | `STL.Write` with `.Name "comp:solid"` | **failed** ("Invalid shape name"); 0.1.1 uses `.Component` + `.Name`, untested |
+| STL | `STL.Write` with `.Component` + `.Name` (not `.Name "comp:solid"`, which gives "Invalid shape name") | works (0.1.1); ASCII STL in **metres** with `.ScaleToUnit True` |
 | field results | `Resulttree.GetFirstChildName` / `GetNextItemName` | works (finds `[1]`, `[2]`) |
 | field export | `ASCIIExport`, `.Mode "FixedNumber"`, `.StepX/Y/Z` = point counts | works (60×30×120 grid, x fastest) |
 | field box | `.UseSubvolume`, `.SetSubvolume` | untested |

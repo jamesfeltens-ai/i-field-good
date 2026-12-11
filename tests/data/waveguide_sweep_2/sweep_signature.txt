@@ -1,0 +1,6 @@
+format_version=1
+axis0=a:3.75, 3.755, 3.76
+solver=frequency_domain
+monitors=e-field (f=60);
+grid=60x30x120
+
