@@ -8,6 +8,11 @@ Guidance for Claude Code working in this repository.
 (mmWave, e.g. E-band waveguide components) into Blender for high-quality visual
 post-processing: cut planes, vector glyphs, volumes, and animated wave propagation, along with plots of S-Parameters in dB and Phase.
 
+Results come from **parameter sweeps** (e.g. waveguide a- and b-side over an N_a × N_b
+grid). A CST macro runs the sweep and exports S-parameters, STL and E-field per run;
+the add-on browses the sweep. Interactive S-parameter plots (dB, phase) in Blender are
+as important as the field visuals.
+
 Owner: James. He works in the Claude web UI (claude.ai/code) only — no local Claude CLI.
 He tests Blender/CST behaviour on his own machine and reports back.
 
@@ -29,22 +34,34 @@ He tests Blender/CST behaviour on his own machine and reports back.
 ```
 src/blendwave/            core (no bpy)
   model.py                FieldData: axes (x,y,z), E complex (nx,ny,nz,3), freq_hz, units
+  sweep.py                SweepDataset: parameter axes, run table, S-parameter cube
+  sparams.py              dB, phase (wrapped/unwrapped), group delay, slicing the cube
+  io/manifest.py          manifest.json / run.json written by the CST macro
+  io/touchstone.py        Touchstone .sNp parser
   io/cst_ascii.py         CST ASCII field export parser
-  io/metadata.py          JSON sidecar written by the CST macro
   grid.py                 regular-grid detection, resampling, cropping, downsampling
   derived.py              |E|, dB, phase, instantaneous field
   cache.py                .npz cache of parsed data
 blender_addon/blendwave/  Blender extension (blender_manifest.toml)
-  operators/              import_field.py, import_geometry.py
+  operators/              open_dataset.py, import_field.py, import_geometry.py
+  plots/                  S-parameter plot editor (gpu/blf drawing, interaction)
   builders/               points.py, slices.py, glyphs.py, volume.py, nodegroups.py
   props.py, ui.py
-cst_macros/               CST-side export helpers
+cst_macros/               CST-side sweep + export macro
+docs/exchange-format.md   spec of the CST -> Blender sweep dataset
 scripts/build_addon.py    bundles core into the installable add-on zip
 tests/                    pytest; tests/data/ holds small sample exports
 examples/
 ```
 
 ## Conventions
+
+- **Exchange format:** a sweep dataset folder = `manifest.json` + one folder per run
+  (Touchstone, STL, CST ASCII field). Spec: `docs/exchange-format.md`. The add-on
+  converts ASCII once into `.npz` under `.blendwave_cache/`. Bump `format_version`
+  on any incompatible change.
+- **Sweeps:** the S-parameter cube has shape `(*sweep_shape, n_freq, P, P)`, complex128,
+  NaN for missing/failed runs. Sweep axes are generic (n-D), the current model uses (a, b).
 
 - **Units:** core stores SI internally (m, Hz, V/m). Convert at the I/O boundary only.
   CST defaults to mm and GHz — read units from the file header / sidecar, never assume.
@@ -84,21 +101,34 @@ look, say so in the PR and list what James should check.
 
 ## Milestones
 
-| #  | Goal                                                        | Status |
-|----|-------------------------------------------------------------|--------|
-| M0 | Skeleton, pyproject, pytest/ruff, CI, sample data           | todo   |
-| M1 | CST ASCII parser + FieldData + derived quantities           | todo   |
-| M2 | Blender import: point cloud + STL, \|E\| colouring          | todo   |
-| M3 | Cut planes with colormap, linear/dB scale                   | todo   |
-| M4 | Phase animation in Geometry Nodes                           | todo   |
-| M5 | Arrow glyphs, volumes / isosurfaces                         | todo   |
-| M6 | CST export macro, render presets (camera, lights, materials)| todo   |
+Order changed (Dec 2026): the CST macro comes first so real data exists early,
+and S-parameter plots in Blender are as important as the E-field.
+
+| #  | Goal                                                                  | Status |
+|----|-----------------------------------------------------------------------|--------|
+| M0 | Skeleton, pyproject, pytest/ruff, CI, exchange-format spec            | todo   |
+| M1 | CST macro: (a, b) grid sweep, per-run export of Touchstone, STL, E-field, manifest; resumable | todo   |
+| M2 | Core: manifest + Touchstone reader, SweepDataset, S cube, dB/phase    | todo   |
+| M3 | Blender plot editor: \|S\| dB and phase vs f, pick (a, b), overlay runs, markers | todo   |
+| M4 | Plot editor II: S vs a / b at fixed f, (a, b) heatmap at fixed f, export PNG/CSV | todo   |
+| M5 | E-field parser + FieldData; Blender import of point cloud + STL for selected run, \|E\| colouring | todo   |
+| M6 | Cut planes with colormap, linear/dB scale; plot ↔ field link (selected run/freq) | todo   |
+| M7 | Phase animation in Geometry Nodes                                     | todo   |
+| M8 | Arrow glyphs, volumes / isosurfaces (Blender 5.x volume grid nodes)   | todo   |
+| M9 | Render presets (camera, lights, materials), plots as renderable geometry | todo   |
 
 Update the status column as milestones land.
 
+## Versions
+
+- CST Studio Suite 2026
+- Blender 5.2.2 (extension format, `blender_manifest.toml`)
+
 ## Open items
 
-- Target Blender version: TODO (extension format requires ≥ 4.2)
-- CST version: TODO
-- Sample data: one E-field monitor (ASCII export, coarse grid) + STL of the geometry,
-  to be added to `tests/data/`
+- Field export for every sweep run, or only selected runs? (disk: ~20 MB per field)
+- One field monitor frequency per run, or several?
+- Number of ports / modes per port; solver (time vs frequency domain)
+- Plot editor details: which S_ij by default, phase wrapped vs unwrapped, dark/light theme
+- Sample dataset: first real macro output (small sweep, e.g. 2×2, coarse grid) goes
+  into `tests/data/`
