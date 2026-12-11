@@ -1,0 +1,31 @@
+{
+  "format": "blendwave-sweep",
+  "format_version": 1,
+  "macro_version": "0.1.3",
+  "updated": "2026-12-11T16:06:00",
+  "project": "waveguide.cst",
+  "units": {"length": "mm", "frequency": "GHz", "stl_length": "m"},
+  "solver": "frequency_domain",
+  "parameters": [
+    {"name": "a", "values": [3.76, 5.64, 7.52]},
+    {"name": "b", "values": [1.88, 2.82, 3.76]}
+  ],
+  "field_monitors": [
+    {"quantity": "E", "name": "e-field (f=60)", "frequency": 60},
+    {"quantity": "H", "name": "h-field (f=60)", "frequency": 60},
+    {"quantity": "E", "name": "e-field (f=65)", "frequency": 65},
+    {"quantity": "H", "name": "h-field (f=65)", "frequency": 65}
+  ],
+  "field_grid": {"mode": "fixed_number", "nx": 60, "ny": 30, "nz": 120, "box": null},
+  "runs": [
+    {"id": "r0000", "index": [0, 0], "values": {"a": 3.76, "b": 1.88}, "status": "done"},
+    {"id": "r0001", "index": [0, 1], "values": {"a": 3.76, "b": 2.82}, "status": "done"},
+    {"id": "r0002", "index": [0, 2], "values": {"a": 3.76, "b": 3.76}, "status": "done"},
+    {"id": "r0003", "index": [1, 0], "values": {"a": 5.64, "b": 1.88}, "status": "done"},
+    {"id": "r0004", "index": [1, 1], "values": {"a": 5.64, "b": 2.82}, "status": "done"},
+    {"id": "r0005", "index": [1, 2], "values": {"a": 5.64, "b": 3.76}, "status": "done"},
+    {"id": "r0006", "index": [2, 0], "values": {"a": 7.52, "b": 1.88}, "status": "done"},
+    {"id": "r0007", "index": [2, 1], "values": {"a": 7.52, "b": 2.82}, "status": "done"},
+    {"id": "r0008", "index": [2, 2], "values": {"a": 7.52, "b": 3.76}, "status": "done"}
+  ]
+}

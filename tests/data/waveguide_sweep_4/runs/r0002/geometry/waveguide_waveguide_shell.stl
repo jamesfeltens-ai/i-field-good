@@ -1,0 +1,226 @@
+solid C:\...\i-field-good_testing\waveguide_sweep_4\runs\r0002\geometry\waveguide_waveguide_shell.stl
+  facet normal -0.000000e+00 -0.000000e+00 -1.000000e+00
+    outer loop
+      vertex -2.380000e-03 2.380000e-03 0.000000e+00
+      vertex -1.880000e-03 1.880000e-03 0.000000e+00
+      vertex -2.380000e-03 -2.380000e-03 0.000000e+00
+    endloop
+  endfacet
+  facet normal -0.000000e+00 -0.000000e+00 -1.000000e+00
+    outer loop
+      vertex 2.380000e-03 2.380000e-03 0.000000e+00
+      vertex -1.880000e-03 1.880000e-03 0.000000e+00
+      vertex -2.380000e-03 2.380000e-03 0.000000e+00
+    endloop
+  endfacet
+  facet normal -0.000000e+00 -0.000000e+00 -1.000000e+00
+    outer loop
+      vertex 2.380000e-03 2.380000e-03 0.000000e+00
+      vertex 1.880000e-03 1.880000e-03 0.000000e+00
+      vertex -1.880000e-03 1.880000e-03 0.000000e+00
+    endloop
+  endfacet
+  facet normal -0.000000e+00 -0.000000e+00 -1.000000e+00
+    outer loop
+      vertex 2.380000e-03 -2.380000e-03 0.000000e+00
+      vertex 1.880000e-03 1.880000e-03 0.000000e+00
+      vertex 2.380000e-03 2.380000e-03 0.000000e+00
+    endloop
+  endfacet
+  facet normal -0.000000e+00 -0.000000e+00 -1.000000e+00
+    outer loop
+      vertex 2.380000e-03 -2.380000e-03 0.000000e+00
+      vertex 1.880000e-03 -1.880000e-03 0.000000e+00
+      vertex 1.880000e-03 1.880000e-03 0.000000e+00
+    endloop
+  endfacet
+  facet normal -0.000000e+00 -0.000000e+00 -1.000000e+00
+    outer loop
+      vertex -2.380000e-03 -2.380000e-03 0.000000e+00
+      vertex 1.880000e-03 -1.880000e-03 0.000000e+00
+      vertex 2.380000e-03 -2.380000e-03 0.000000e+00
+    endloop
+  endfacet
+  facet normal -0.000000e+00 -0.000000e+00 -1.000000e+00
+    outer loop
+      vertex -2.380000e-03 -2.380000e-03 0.000000e+00
+      vertex -1.880000e-03 -1.880000e-03 0.000000e+00
+      vertex 1.880000e-03 -1.880000e-03 0.000000e+00
+    endloop
+  endfacet
+  facet normal -0.000000e+00 -0.000000e+00 -1.000000e+00
+    outer loop
+      vertex -1.880000e-03 1.880000e-03 0.000000e+00
+      vertex -1.880000e-03 -1.880000e-03 0.000000e+00
+      vertex -2.380000e-03 -2.380000e-03 0.000000e+00
+    endloop
+  endfacet
+  facet normal 0.000000e+00 0.000000e+00 1.000000e+00
+    outer loop
+      vertex 2.380000e-03 2.380000e-03 1.000000e-02
+      vertex 1.880000e-03 1.880000e-03 1.000000e-02
+      vertex 2.380000e-03 -2.380000e-03 1.000000e-02
+    endloop
+  endfacet
+  facet normal 0.000000e+00 0.000000e+00 1.000000e+00
+    outer loop
+      vertex -2.380000e-03 2.380000e-03 1.000000e-02
+      vertex 1.880000e-03 1.880000e-03 1.000000e-02
+      vertex 2.380000e-03 2.380000e-03 1.000000e-02
+    endloop
+  endfacet
+  facet normal 0.000000e+00 0.000000e+00 1.000000e+00
+    outer loop
+      vertex -2.380000e-03 2.380000e-03 1.000000e-02
+      vertex -1.880000e-03 1.880000e-03 1.000000e-02
+      vertex 1.880000e-03 1.880000e-03 1.000000e-02
+    endloop
+  endfacet
+  facet normal 0.000000e+00 0.000000e+00 1.000000e+00
+    outer loop
+      vertex -2.380000e-03 -2.380000e-03 1.000000e-02
+      vertex -1.880000e-03 1.880000e-03 1.000000e-02
+      vertex -2.380000e-03 2.380000e-03 1.000000e-02
+    endloop
+  endfacet
+  facet normal 0.000000e+00 0.000000e+00 1.000000e+00
+    outer loop
+      vertex -2.380000e-03 -2.380000e-03 1.000000e-02
+      vertex -1.880000e-03 -1.880000e-03 1.000000e-02
+      vertex -1.880000e-03 1.880000e-03 1.000000e-02
+    endloop
+  endfacet
+  facet normal 0.000000e+00 0.000000e+00 1.000000e+00
+    outer loop
+      vertex 2.380000e-03 -2.380000e-03 1.000000e-02
+      vertex -1.880000e-03 -1.880000e-03 1.000000e-02
+      vertex -2.380000e-03 -2.380000e-03 1.000000e-02
+    endloop
+  endfacet
+  facet normal 0.000000e+00 0.000000e+00 1.000000e+00
+    outer loop
+      vertex 2.380000e-03 -2.380000e-03 1.000000e-02
+      vertex 1.880000e-03 -1.880000e-03 1.000000e-02
+      vertex -1.880000e-03 -1.880000e-03 1.000000e-02
+    endloop
+  endfacet
+  facet normal 0.000000e+00 0.000000e+00 1.000000e+00
+    outer loop
+      vertex 1.880000e-03 1.880000e-03 1.000000e-02
+      vertex 1.880000e-03 -1.880000e-03 1.000000e-02
+      vertex 2.380000e-03 -2.380000e-03 1.000000e-02
+    endloop
+  endfacet
+  facet normal 1.000000e+00 -0.000000e+00 -0.000000e+00
+    outer loop
+      vertex 2.380000e-03 -2.380000e-03 1.000000e-02
+      vertex 2.380000e-03 -2.380000e-03 0.000000e+00
+      vertex 2.380000e-03 2.380000e-03 0.000000e+00
+    endloop
+  endfacet
+  facet normal 1.000000e+00 -0.000000e+00 -0.000000e+00
+    outer loop
+      vertex 2.380000e-03 -2.380000e-03 1.000000e-02
+      vertex 2.380000e-03 2.380000e-03 0.000000e+00
+      vertex 2.380000e-03 2.380000e-03 1.000000e-02
+    endloop
+  endfacet
+  facet normal -0.000000e+00 1.000000e+00 -0.000000e+00
+    outer loop
+      vertex 2.380000e-03 2.380000e-03 1.000000e-02
+      vertex 2.380000e-03 2.380000e-03 0.000000e+00
+      vertex -2.380000e-03 2.380000e-03 0.000000e+00
+    endloop
+  endfacet
+  facet normal -0.000000e+00 1.000000e+00 -0.000000e+00
+    outer loop
+      vertex 2.380000e-03 2.380000e-03 1.000000e-02
+      vertex -2.380000e-03 2.380000e-03 0.000000e+00
+      vertex -2.380000e-03 2.380000e-03 1.000000e-02
+    endloop
+  endfacet
+  facet normal -1.000000e+00 -0.000000e+00 -0.000000e+00
+    outer loop
+      vertex -2.380000e-03 2.380000e-03 1.000000e-02
+      vertex -2.380000e-03 2.380000e-03 0.000000e+00
+      vertex -2.380000e-03 -2.380000e-03 0.000000e+00
+    endloop
+  endfacet
+  facet normal -1.000000e+00 -0.000000e+00 -0.000000e+00
+    outer loop
+      vertex -2.380000e-03 2.380000e-03 1.000000e-02
+      vertex -2.380000e-03 -2.380000e-03 0.000000e+00
+      vertex -2.380000e-03 -2.380000e-03 1.000000e-02
+    endloop
+  endfacet
+  facet normal -0.000000e+00 -1.000000e+00 -0.000000e+00
+    outer loop
+      vertex -2.380000e-03 -2.380000e-03 1.000000e-02
+      vertex -2.380000e-03 -2.380000e-03 0.000000e+00
+      vertex 2.380000e-03 -2.380000e-03 0.000000e+00
+    endloop
+  endfacet
+  facet normal -0.000000e+00 -1.000000e+00 -0.000000e+00
+    outer loop
+      vertex -2.380000e-03 -2.380000e-03 1.000000e-02
+      vertex 2.380000e-03 -2.380000e-03 0.000000e+00
+      vertex 2.380000e-03 -2.380000e-03 1.000000e-02
+    endloop
+  endfacet
+  facet normal -1.000000e+00 0.000000e+00 0.000000e+00
+    outer loop
+      vertex 1.880000e-03 -1.880000e-03 0.000000e+00
+      vertex 1.880000e-03 -1.880000e-03 1.000000e-02
+      vertex 1.880000e-03 1.880000e-03 1.000000e-02
+    endloop
+  endfacet
+  facet normal -1.000000e+00 0.000000e+00 0.000000e+00
+    outer loop
+      vertex 1.880000e-03 -1.880000e-03 0.000000e+00
+      vertex 1.880000e-03 1.880000e-03 1.000000e-02
+      vertex 1.880000e-03 1.880000e-03 0.000000e+00
+    endloop
+  endfacet
+  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
+    outer loop
+      vertex 1.880000e-03 1.880000e-03 0.000000e+00
+      vertex 1.880000e-03 1.880000e-03 1.000000e-02
+      vertex -1.880000e-03 1.880000e-03 1.000000e-02
+    endloop
+  endfacet
+  facet normal 0.000000e+00 -1.000000e+00 0.000000e+00
+    outer loop
+      vertex 1.880000e-03 1.880000e-03 0.000000e+00
+      vertex -1.880000e-03 1.880000e-03 1.000000e-02
+      vertex -1.880000e-03 1.880000e-03 0.000000e+00
+    endloop
+  endfacet
+  facet normal 1.000000e+00 0.000000e+00 0.000000e+00
+    outer loop
+      vertex -1.880000e-03 1.880000e-03 0.000000e+00
+      vertex -1.880000e-03 1.880000e-03 1.000000e-02
+      vertex -1.880000e-03 -1.880000e-03 1.000000e-02
+    endloop
+  endfacet
+  facet normal 1.000000e+00 0.000000e+00 0.000000e+00
+    outer loop
+      vertex -1.880000e-03 1.880000e-03 0.000000e+00
+      vertex -1.880000e-03 -1.880000e-03 1.000000e-02
+      vertex -1.880000e-03 -1.880000e-03 0.000000e+00
+    endloop
+  endfacet
+  facet normal 0.000000e+00 1.000000e+00 0.000000e+00
+    outer loop
+      vertex -1.880000e-03 -1.880000e-03 0.000000e+00
+      vertex -1.880000e-03 -1.880000e-03 1.000000e-02
+      vertex 1.880000e-03 -1.880000e-03 1.000000e-02
+    endloop
+  endfacet
+  facet normal 0.000000e+00 1.000000e+00 0.000000e+00
+    outer loop
+      vertex -1.880000e-03 -1.880000e-03 0.000000e+00
+      vertex 1.880000e-03 -1.880000e-03 1.000000e-02
+      vertex 1.880000e-03 -1.880000e-03 0.000000e+00
+    endloop
+  endfacet
+endsolid C:\...\i-field-good_testing\waveguide_sweep_4\runs\r0002\geometry\waveguide_waveguide_shell.stl

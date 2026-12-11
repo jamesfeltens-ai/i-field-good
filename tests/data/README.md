@@ -34,3 +34,27 @@ Other checks worth keeping:
 - At 60 GHz, |S21| is 1.000000 in every run.
 - The S21 phase moves from −177.27° (r0000) to −178.40° (r0002).
 - The STL inner half-width equals a/2, and the outer half-width equals a/2 + 0.5 mm.
+
+## `waveguide_sweep_4/`
+
+Real output of macro 0.1.3: a 2-D sweep, a × b = {3.76, 5.64, 7.52} × {1.88, 2.82, 3.76} mm
+(9 runs), frequency-domain solver, E and H monitors at 60 and 65 GHz. The manifest has
+`units.stl_length = "m"`.
+
+To keep the folder small (2.4 MB instead of 211 MB):
+
+- All `manifest.json`, `run.json`, `.s2p` and STL files are included.
+- Field files: only `runs/r0000/efield_f60_1.txt` and `hfield_f60_1.txt`, thinned to
+  12 × 10 × 24 like above. The other field files listed in `run.json` are **missing on
+  purpose**. Readers must report a missing file clearly instead of crashing.
+- User path shortened in `sweep.log` and STL headers.
+
+Checks:
+
+- The STL inner half-sizes equal a/2 and b/2, and the outer ones add the 0.5 mm wall.
+- In every run except r0002, Ey/Hx at 60 GHz matches the TE10 wave impedance
+  η₀/√(1−(f_c/f)²) within 0.1 %, e.g. 504.4 Ω vs 504.1 Ω for a = 3.76.
+- **r0002 (a = b = 3.76, square guide):** |S21| at 60 GHz is only 0.017, and Ey/Hx
+  does not match TE10. With a square cross-section, TE10 and TE01 have the same cutoff,
+  so "mode 1" at the port is ambiguous. This is real CST behaviour, not a macro bug.
+  Keep it as an edge case for plots (S21 dips are real data).
