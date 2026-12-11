@@ -6,7 +6,7 @@ Guidance for Claude Code working in this repository.
 
 **i-field-good** (working name) brings CST Microwave Studio E-field simulation results
 (mmWave, e.g. E-band waveguide components) into Blender for high-quality visual
-post-processing: cut planes, vector glyphs, volumes, and animated wave propagation.
+post-processing: cut planes, vector glyphs, volumes, and animated wave propagation, along with plots of S-Parameters in dB and Phase.
 
 Owner: James. He works in the Claude web UI (claude.ai/code) only — no local Claude CLI.
 He tests Blender/CST behaviour on his own machine and reports back.
