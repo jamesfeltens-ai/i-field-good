@@ -1,0 +1,15 @@
+schema_version = "1.0.0"
+
+id = "i_field_good"
+version = "0.1.0"
+name = "i-field-good"
+tagline = "CST sweep results in Blender: S-parameter plots and fields"
+maintainer = "James"
+type = "add-on"
+
+blender_version_min = "4.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+files = "Read CST sweep datasets from disk"

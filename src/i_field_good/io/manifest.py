@@ -14,7 +14,7 @@ from typing import Any
 
 import numpy as np
 
-from i_field_good.units import freq_to_hz, length_to_m
+from ..units import freq_to_hz, length_to_m
 
 FORMAT_NAME = "i-field-good-sweep"
 LEGACY_FORMAT_NAMES = {"blendwave-sweep"}  # macro <= 0.1.3, before the rename
@@ -124,8 +124,13 @@ class Manifest:
 def load_manifest(path: str | Path) -> Manifest:
     """Load a dataset's manifest. ``path`` is the dataset folder or ``manifest.json``."""
     path = Path(path)
-    if path.is_dir():
+    if path.name != "manifest.json":
         path = path / "manifest.json"
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"No manifest.json in {path.parent}. "
+            "Choose the dataset folder the CST macro wrote (it holds manifest.json and runs/)."
+        )
     data = json.loads(path.read_text(encoding="utf-8"))
 
     if data.get("format") not in {FORMAT_NAME, *LEGACY_FORMAT_NAMES}:

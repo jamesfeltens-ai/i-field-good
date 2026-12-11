@@ -37,17 +37,19 @@ src/i_field_good/         core (no bpy)
   model.py                FieldData: axes (x,y,z), E complex (nx,ny,nz,3), freq_hz, units
   sweep.py                SweepDataset: parameter axes, run table, S-parameter cube
   sparams.py              dB, phase (wrapped/unwrapped), group delay, slicing the cube
+  plot.py                 plot layout math: traces, axis limits, ticks, pixel mapping
   io/manifest.py          manifest.json / run.json written by the CST macro
   io/touchstone.py        Touchstone .sNp parser
   io/cst_ascii.py         CST ASCII field export parser
   grid.py                 regular-grid detection, resampling, cropping, downsampling
   derived.py              |E|, dB, phase, instantaneous field
   cache.py                .npz cache of parsed data
-blender_addon/i_field_good/ Blender extension (blender_manifest.toml)
-  operators/              open_dataset.py, import_field.py, import_geometry.py
-  plots/                  S-parameter plot editor (gpu/blf drawing, interaction)
-  builders/               points.py, slices.py, glyphs.py, volume.py, nodegroups.py
-  props.py, ui.py
+blender_addon/i_field_good/ Blender extension (blender_manifest.toml); core is copied
+                          in as subpackage `core/` by the build script (never commit it)
+  operators/              sweep.py (reload, pins, markers), plots.py (plot windows, mouse)
+  plots/                  S-parameter plot drawing (draw.py: gpu/blf, style.py: colours)
+  builders/               points.py, slices.py, glyphs.py, volume.py, nodegroups.py (later)
+  state.py                runtime-only state (loaded data, hover); props.py, ui.py
 cst_macros/               CST-side sweep + export macro (i_field_good_sweep.mcr, WinWrap Basic)
 docs/exchange-format.md   spec of the CST -> Blender sweep dataset
 scripts/build_addon.py    bundles core into the installable add-on zip
@@ -97,8 +99,8 @@ examples/
 pip install -e ".[dev]"          # core + pytest + ruff
 pytest                           # core tests (no Blender needed)
 ruff check . && ruff format .
-pip install bpy                  # optional: headless Blender module for add-on smoke tests
-python scripts/build_addon.py    # -> dist/i_field_good-<version>.zip
+pip install bpy==5.2.2           # optional: headless Blender; enables tests/test_addon.py
+python scripts/build_addon.py    # -> dist/i_field_good-<version>.zip (also a CI artifact)
 ```
 
 Visual results can't be judged in the cloud VM. When a change affects how things
@@ -121,7 +123,7 @@ and S-parameter plots in Blender are as important as the E-field.
 | M0 | Skeleton, pyproject, pytest/ruff, CI, exchange-format spec            | done   |
 | M1 | CST macro: (a, b) grid sweep, per-run export of Touchstone, STL, E/H field, manifest; resumable; dialog UI | done (time domain, box, resume, STOP untested) |
 | M2 | Core: manifest + Touchstone reader, SweepDataset, S cube, dB/phase    | done (no .npz cache yet: 9 Touchstone files parse in ms) |
-| M3 | Blender plot editor: \|S\| dB and phase vs f, pick (a, b), overlay runs, markers | todo   |
+| M3 | Blender plot editor: \|S\| dB and phase vs f, pick (a, b), overlay runs, markers | in progress (awaiting James' test) |
 | M4 | Plot editor II: S vs a / b at fixed f, (a, b) heatmap at fixed f, export PNG/CSV | todo   |
 | M5 | E-field parser + FieldData; Blender import of point cloud + STL for selected run, \|E\| colouring | todo   |
 | M6 | Cut planes with colormap, linear/dB scale; plot ↔ field link (selected run/freq) | todo   |
@@ -142,7 +144,8 @@ Update the status column as milestones land.
   several frequencies), field grid and box are chosen in the macro dialog.
 - Fields are exported for every run (decided Dec 2026); revisit if disk use hurts.
 - STL: all solids, one file each.
-- Plot editor details: which S_ij by default, phase wrapped vs unwrapped, dark/light theme
+- Plot editor (decided Dec 2026): one S_ij per plot window, dB above phase; phase wrapped
+  by default; matplotlib look for now (gruvbox theme maybe later).
 - Sample datasets: `tests/data/waveguide_sweep_2/` (1-D sweep, 3 runs) and
   `tests/data/waveguide_sweep_4/` (2-D 3×3 sweep, E/H at 60/65 GHz, most field files
   left out). See `tests/data/README.md`.

@@ -18,7 +18,7 @@ from pathlib import Path
 
 import numpy as np
 
-from i_field_good.units import freq_to_hz
+from ..units import freq_to_hz
 
 _PORTS_FROM_SUFFIX = re.compile(r"\.s(\d+)p$", re.IGNORECASE)
 _PARAMS_COMMENT = re.compile(r"Parameters\s*=\s*\{(.*)\}")

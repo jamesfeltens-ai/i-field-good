@@ -86,3 +86,10 @@ def test_bad_manifest(tmp_path, sweep2d, change, msg):
     d = _copy_with_manifest(sweep2d, tmp_path / "ds", change)
     with pytest.raises(ValueError, match=msg):
         load_manifest(d)
+
+
+def test_missing_manifest_message(tmp_path):
+    with pytest.raises(
+        FileNotFoundError, match=r"No manifest\.json in .*Choose the dataset folder"
+    ):
+        load_manifest(tmp_path)
