@@ -1,6 +1,6 @@
 '#Language "WWB-COM"
 '
-' blendwave_sweep.bas  -  CST Studio Suite macro (i-field-good / blendwave)
+' blendwave_sweep.mcr  -  CST Studio Suite macro (i-field-good / blendwave)
 '
 ' Runs a sweep over one or two model parameters and exports, for every run:
 '   - S-parameters as Touchstone           runs\r0000\sparams.s2p

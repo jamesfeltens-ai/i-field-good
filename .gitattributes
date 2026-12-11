@@ -1,2 +1,3 @@
 # CST's macro editor runs on Windows
-*.bas text eol=crlf
+*.mcr text eol=crlf
+*.mcs text eol=crlf

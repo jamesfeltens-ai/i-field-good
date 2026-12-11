@@ -1,6 +1,6 @@
 # CST → Blender exchange format (draft v1)
 
-Status: **draft**, written by `cst_macros/blendwave_sweep.bas` v0.1.0; to be confirmed
+Status: **draft**, written by `cst_macros/blendwave_sweep.mcr` v0.1.1; to be confirmed
 once the first real export from CST 2026 exists.
 
 ## Decision

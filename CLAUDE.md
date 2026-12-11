@@ -47,7 +47,7 @@ blender_addon/blendwave/  Blender extension (blender_manifest.toml)
   plots/                  S-parameter plot editor (gpu/blf drawing, interaction)
   builders/               points.py, slices.py, glyphs.py, volume.py, nodegroups.py
   props.py, ui.py
-cst_macros/               CST-side sweep + export macro (blendwave_sweep.bas, WinWrap Basic)
+cst_macros/               CST-side sweep + export macro (blendwave_sweep.mcr, WinWrap Basic)
 docs/exchange-format.md   spec of the CST -> Blender sweep dataset
 scripts/build_addon.py    bundles core into the installable add-on zip
 tests/                    pytest; tests/data/ holds small sample exports

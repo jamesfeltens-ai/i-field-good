@@ -1,6 +1,6 @@
 # CST macros
 
-## `blendwave_sweep.bas`: sweep and export
+## `blendwave_sweep.mcr`: sweep and export
 
 Runs a sweep over one or two model parameters. For every run it exports
 S-parameters (Touchstone), every solid as STL, and E- and/or H-field monitors
@@ -10,8 +10,8 @@ described in [`docs/exchange-format.md`](../docs/exchange-format.md).
 ### Running it
 
 1. Save the CST project.
-2. Open the macro in CST's macro editor (Home → Macros → Edit Macro…, or the
-   VBA editor via *Macros*), load `blendwave_sweep.bas`, and press **Run (F5)**.
+2. Open `blendwave_sweep.mcr` in CST's macro editor (CST only opens `.mcr` and
+   `.mcs` files) and press **Run (F5)**. No copy-pasting needed.
 3. Fill in the dialog:
    - **Sweep parameters:** pick parameter 1 (and optionally 2) from the project's
      parameter list. Give start, stop and number of points. Values use the
