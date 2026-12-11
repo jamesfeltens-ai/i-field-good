@@ -1,6 +1,7 @@
 # CST → Blender exchange format (draft v1)
 
-Status: **proposal**, to be confirmed once the first real export from CST 2026 exists.
+Status: **draft**, written by `cst_macros/blendwave_sweep.bas` v0.1.0; to be confirmed
+once the first real export from CST 2026 exists.
 
 ## Decision
 
@@ -8,14 +9,19 @@ A **sweep dataset** is a plain folder: one JSON manifest plus one sub-folder per
 simulation run, each holding files in formats CST can write natively.
 
 ```
-<dataset>/
+<project>_<dataset>/       created next to the .cst file
   manifest.json            sweep definition, units, run table (written by the macro)
+  sweep_signature.txt      settings fingerprint, used to refuse resuming with other settings
+  sweep.log                human-readable log
   runs/
     r0000/
-      run.json             parameter values, status, timings, warnings for this run
-      sparams.s2p          Touchstone, Re/Im, Hz, per-port reference impedance
-      model.stl            geometry of this run (changes with a, b)
-      efield_<mon>.txt     CST ASCII 3D export, regular grid, Re/Im of Ex, Ey, Ez
+      run.json             parameter values, status, timings, file list, warnings
+      sparams.s2p          Touchstone (2 ports, first mode)
+      geometry/
+        component1_solid1.stl   one STL per solid (changes with a, b)
+      efield_f75_1.txt     CST ASCII 3D export: E, f = 75, excitation port 1
+      efield_f75_2.txt     ... excitation port 2 (time domain excites each port)
+      hfield_f75_1.txt     H-field, same layout as E
     r0001/
     ...
   .blendwave_cache/        written by the add-on, never by CST; safe to delete
@@ -42,26 +48,58 @@ happens in the core (`src/blendwave/`), so it is tested with plain pytest.
 {
   "format": "blendwave-sweep",
   "format_version": 1,
-  "created": "2026-12-11T14:03:00",
-  "cst_version": "2026",
+  "macro_version": "0.1.0",
+  "updated": "2026-12-11T14:03:00",
   "project": "wr12_waveguide.cst",
   "units": {"length": "mm", "frequency": "GHz"},
+  "solver": "time_domain",
   "parameters": [
-    {"name": "a", "values": [2.8, 3.0, 3.2, 3.4]},
+    {"name": "a", "values": [2.8, 3, 3.2, 3.4]},
     {"name": "b", "values": [1.2, 1.4, 1.6]}
   ],
-  "frequency_range": [60.0, 90.0],
-  "ports": [1, 2],
   "field_monitors": [
-    {"name": "e-field (f=75)", "frequency": 75.0, "file": "efield_f75.txt"}
+    {"quantity": "E", "name": "e-field (f=75)", "frequency": 75},
+    {"quantity": "H", "name": "h-field (f=75)", "frequency": 75}
   ],
-  "field_grid": {"nx": 60, "ny": 30, "nz": 120},
+  "field_grid": {"mode": "fixed_number", "nx": 60, "ny": 30, "nz": 120, "box": null},
   "runs": [
     {"id": "r0000", "index": [0, 0], "values": {"a": 2.8, "b": 1.2}, "status": "done"},
     {"id": "r0001", "index": [0, 1], "values": {"a": 2.8, "b": 1.4}, "status": "failed"}
   ]
 }
 ```
+
+`field_grid.box` is `null` for the whole domain, or `[xmin, xmax, ymin, ymax, zmin, zmax]`
+in model units. `field_monitors` and `field_grid` are empty / `null` when no field is
+exported. Frequency range and port count are not in the manifest; they come from the
+Touchstone files.
+
+## run.json
+
+```json
+{
+  "id": "r0000",
+  "index": [0, 0],
+  "values": {"a": 2.8, "b": 1.2},
+  "status": "done",
+  "started": "2026-12-11T14:03:05",
+  "finished": "2026-12-11T14:09:41",
+  "duration_s": 396,
+  "files": {
+    "sparams": "sparams.s2p",
+    "geometry": [
+      {"solid": "component1:solid1", "material": "PEC", "file": "geometry/component1_solid1.stl"}
+    ],
+    "fields": [
+      {"quantity": "E", "monitor": "e-field (f=75)", "frequency": 75, "excitation": "1",
+       "tree_item": "2D/3D Results\\E-Field\\e-field (f=75) [1]", "file": "efield_f75_1.txt"}
+    ]
+  },
+  "warnings": []
+}
+```
+
+Readers take file names from `files`, never by guessing them.
 
 Rules:
 
@@ -72,25 +110,29 @@ Rules:
   them to SI.
 - Run folders are named by a counter (`r0000`), not by parameter values, so
   float formatting never ends up in paths.
-- `status` is `pending | done | failed`. The macro rewrites the manifest after each
+- `status` is `pending | running | done | failed`. `running` in a `run.json` means the
+  macro was interrupted during that run. The macro rewrites the manifest after each
   run, so an interrupted sweep can be resumed and partial data is still readable.
 - Missing or failed runs appear as NaN in the packed S-parameter cube.
 
 ## Per-run files
 
-- **Touchstone** (`.sNp`, version 1, `# HZ S RI R 50`, or v2 with per-port
-  impedances). It's a standard, carries its own frequency unit, and other tools
-  read it too.
-- **STL**: exported in model units; the scale comes from `manifest.units.length`.
-- **E-field ASCII**: CST 2026 export on a fixed-number grid (`nx × ny × nz`)
-  with columns `x y z ExRe ExIm EyRe EyIm EzRe EzIm`. The parser maps columns
-  by header name, never by position. The grid extents may differ between runs
-  because the geometry changes, so axes are stored per run.
+- **Touchstone** (`.s2p` for the current 2-port models). Normalised to the port
+  impedance (CST's `Renormalize False`). The reader takes frequency unit, format
+  (RI / MA / DB) and reference impedance from the `#` option line; nothing is assumed.
+- **STL**: one file per solid, exported with `ScaleToUnit`, i.e. in model units; the
+  scale comes from `manifest.units.length`. The material per solid is in `run.json`,
+  so Blender can style metal and dielectric differently.
+- **Field ASCII** (E and H handled the same way): CST 2026 export on a fixed-number
+  grid (`nx × ny × nz`) with columns such as `x y z ExRe ExIm EyRe EyIm EzRe EzIm`
+  (`Hx…` for H). The parser maps columns by header name, never by position. The grid
+  extents may differ between runs because the geometry changes, so axes are stored
+  per run. One file per monitor and excitation.
 
 ## Open points
 
-- Should every run export a field, or only selected runs? Fields dominate disk use:
-  at 60×30×120 points one ASCII export is ~20 MB, and 10×10 runs make that ~2 GB.
-- One field monitor frequency or several per run?
-- Exact menu or VBA objects for the CST 2026 ASCII export are to be confirmed
-  in James' install.
+- Disk use: fields are exported for every run. At 60×30×120 points one ASCII export
+  is ~20 MB; with 2 excitations, E and H, and 10×10 runs that is ~8 GB. Fine for now;
+  revisit if sweeps get large (e.g. export fields only for selected runs).
+- Exact VBA objects for the CST 2026 exports are to be confirmed in James' install
+  (list in `cst_macros/README.md`).

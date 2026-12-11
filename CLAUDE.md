@@ -47,7 +47,7 @@ blender_addon/blendwave/  Blender extension (blender_manifest.toml)
   plots/                  S-parameter plot editor (gpu/blf drawing, interaction)
   builders/               points.py, slices.py, glyphs.py, volume.py, nodegroups.py
   props.py, ui.py
-cst_macros/               CST-side sweep + export macro
+cst_macros/               CST-side sweep + export macro (blendwave_sweep.bas, WinWrap Basic)
 docs/exchange-format.md   spec of the CST -> Blender sweep dataset
 scripts/build_addon.py    bundles core into the installable add-on zip
 tests/                    pytest; tests/data/ holds small sample exports
@@ -60,6 +60,12 @@ examples/
   (Touchstone, STL, CST ASCII field). Spec: `docs/exchange-format.md`. The add-on
   converts ASCII once into `.npz` under `.blendwave_cache/`. Bump `format_version`
   on any incompatible change.
+- **E and H fields:** the macro can export both; everything downstream (parser,
+  FieldData, Blender attributes, GN) must be generic over the quantity (`E_re`/`E_im`
+  or `H_re`/`H_im`), not hard-coded to E.
+- **CST macro:** locale-independent number I/O (`Str`/`Val`, never `CStr`/`CDbl`):
+  James' Windows may use a decimal comma. Untested CST calls are listed in
+  `cst_macros/README.md`; update that list when James confirms or fixes them.
 - **Sweeps:** the S-parameter cube has shape `(*sweep_shape, n_freq, P, P)`, complex128,
   NaN for missing/failed runs. Sweep axes are generic (n-D), the current model uses (a, b).
 
@@ -107,7 +113,7 @@ and S-parameter plots in Blender are as important as the E-field.
 | #  | Goal                                                                  | Status |
 |----|-----------------------------------------------------------------------|--------|
 | M0 | Skeleton, pyproject, pytest/ruff, CI, exchange-format spec            | todo   |
-| M1 | CST macro: (a, b) grid sweep, per-run export of Touchstone, STL, E-field, manifest; resumable | todo   |
+| M1 | CST macro: (a, b) grid sweep, per-run export of Touchstone, STL, E/H field, manifest; resumable; dialog UI | in progress |
 | M2 | Core: manifest + Touchstone reader, SweepDataset, S cube, dB/phase    | todo   |
 | M3 | Blender plot editor: \|S\| dB and phase vs f, pick (a, b), overlay runs, markers | todo   |
 | M4 | Plot editor II: S vs a / b at fixed f, (a, b) heatmap at fixed f, export PNG/CSV | todo   |
@@ -126,9 +132,10 @@ Update the status column as milestones land.
 
 ## Open items
 
-- Field export for every sweep run, or only selected runs? (disk: ~20 MB per field)
-- One field monitor frequency per run, or several?
-- Number of ports / modes per port; solver (time vs frequency domain)
+- Models: 2 ports, first mode only. Sweep parameters, solver, field monitors (E/H,
+  several frequencies), field grid and box are chosen in the macro dialog.
+- Fields are exported for every run (decided Dec 2026); revisit if disk use hurts.
+- STL: all solids, one file each.
 - Plot editor details: which S_ij by default, phase wrapped vs unwrapped, dark/light theme
 - Sample dataset: first real macro output (small sweep, e.g. 2×2, coarse grid) goes
   into `tests/data/`
