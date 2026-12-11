@@ -4,7 +4,7 @@ import shutil
 import numpy as np
 import pytest
 
-from blendwave.io.manifest import load_manifest, load_run
+from i_field_good.io.manifest import load_manifest, load_run
 
 
 def test_2d_manifest(sweep2d):
@@ -28,6 +28,15 @@ def test_2d_manifest(sweep2d):
     assert len(m.runs) == 9
     r = m.runs[5]
     assert (r.id, r.index, r.values, r.status) == ("r0005", (1, 2), {"a": 5.64, "b": 3.76}, "done")
+
+
+def test_new_and_legacy_format_names(tmp_path, sweep2d):
+    # The real samples were written before the rename and say "blendwave-sweep".
+    assert load_manifest(sweep2d).raw["format"] == "blendwave-sweep"
+    d = _copy_with_manifest(
+        sweep2d, tmp_path / "ds", lambda d: d.update(format="i-field-good-sweep")
+    )
+    assert load_manifest(d).shape == (3, 3)
 
 
 def test_stl_unit_defaults_to_metres(sweep1d):
@@ -66,7 +75,7 @@ def _copy_with_manifest(src, dst, change):
 @pytest.mark.parametrize(
     ("change", "msg"),
     [
-        (lambda d: d.update(format="other"), "not a blendwave-sweep"),
+        (lambda d: d.update(format="other"), "not an i-field-good-sweep"),
         (lambda d: d.update(format_version=99), "not supported"),
         (lambda d: d["runs"][0].update(index=[5, 0]), "outside sweep"),
         (lambda d: d["runs"][0].update(status="weird"), "unknown status"),

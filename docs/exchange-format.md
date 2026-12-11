@@ -1,6 +1,9 @@
 # CST → Blender exchange format (draft v1)
 
-Status: **draft**, written by `cst_macros/blendwave_sweep.mcr` v0.1.1; to be confirmed
+Format name `i-field-good-sweep`; datasets from macro 0.1.3 and older say
+`blendwave-sweep` (the project's earlier working name) and are read the same way.
+
+Status: **draft**, written by `cst_macros/i_field_good_sweep.mcr` v0.1.4; to be confirmed
 once the first real export from CST 2026 exists.
 
 ## Decision
@@ -24,7 +27,7 @@ simulation run, each holding files in formats CST can write natively.
       hfield_f75_1.txt     H-field, same layout as E
     r0001/
     ...
-  .blendwave_cache/        written by the add-on, never by CST; safe to delete
+  .i-field-good_cache/        written by the add-on, never by CST; safe to delete
     sparams.npz            all runs packed: S[i_a, i_b, f, out_port, in_port]
     r0000_efield_<mon>.npz parsed field per run, loaded on demand
 ```
@@ -39,14 +42,14 @@ simulation run, each holding files in formats CST can write natively.
 | **Native CST exports + JSON manifest** (chosen) | Each file comes from a built-in CST exporter (Touchstone, STL, ASCII field), so it can be checked by hand. The manifest is the only custom file, and JSON is easy to write from the macro and to read with stdlib `json`. A crashed sweep can resume. |
 
 ASCII is slow to parse and large, so the add-on converts it **once** to
-`.npz` (numpy only) in `.blendwave_cache/`. Later loads are fast. Converting
-happens in the core (`src/blendwave/`), so it is tested with plain pytest.
+`.npz` (numpy only) in `.i-field-good_cache/`. Later loads are fast. Converting
+happens in the core (`src/i_field_good/`), so it is tested with plain pytest.
 
 ## manifest.json
 
 ```json
 {
-  "format": "blendwave-sweep",
+  "format": "i-field-good-sweep",
   "format_version": 1,
   "macro_version": "0.1.0",
   "updated": "2026-12-11T14:03:00",

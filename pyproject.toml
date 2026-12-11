@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "blendwave"
+name = "i-field-good"
 version = "0.1.0"
 description = "Bring CST field and S-parameter sweep results into Blender"
 readme = "CLAUDE.md"
@@ -15,7 +15,7 @@ dependencies = ["numpy>=1.26"]
 dev = ["pytest>=8", "ruff>=0.6"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/blendwave"]
+packages = ["src/i_field_good"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

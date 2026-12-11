@@ -18,9 +18,9 @@ He tests Blender/CST behaviour on his own machine and reports back.
 
 ## Architecture (hard rules)
 
-1. **Core package `src/blendwave/` must never import `bpy`.** Only numpy (+ stdlib).
+1. **Core package `src/i_field_good/` must never import `bpy`.** Only numpy (+ stdlib).
    All parsing, data modelling and math live here and are tested with plain pytest.
-2. **Blender add-on `blender_addon/blendwave/`** is a thin layer: it converts core
+2. **Blender add-on `blender_addon/i_field_good/`** is a thin layer: it converts core
    arrays into Blender objects, Geometry Nodes setups, materials and UI. No physics
    or parsing logic in the add-on.
 3. **CST macros `cst_macros/`** run inside CST on the user's machine. Keep them
@@ -32,7 +32,7 @@ He tests Blender/CST behaviour on his own machine and reports back.
 ## Repository layout
 
 ```
-src/blendwave/            core (no bpy)
+src/i_field_good/         core (no bpy)
   units.py                CST unit names -> SI factors
   model.py                FieldData: axes (x,y,z), E complex (nx,ny,nz,3), freq_hz, units
   sweep.py                SweepDataset: parameter axes, run table, S-parameter cube
@@ -43,12 +43,12 @@ src/blendwave/            core (no bpy)
   grid.py                 regular-grid detection, resampling, cropping, downsampling
   derived.py              |E|, dB, phase, instantaneous field
   cache.py                .npz cache of parsed data
-blender_addon/blendwave/  Blender extension (blender_manifest.toml)
+blender_addon/i_field_good/ Blender extension (blender_manifest.toml)
   operators/              open_dataset.py, import_field.py, import_geometry.py
   plots/                  S-parameter plot editor (gpu/blf drawing, interaction)
   builders/               points.py, slices.py, glyphs.py, volume.py, nodegroups.py
   props.py, ui.py
-cst_macros/               CST-side sweep + export macro (blendwave_sweep.mcr, WinWrap Basic)
+cst_macros/               CST-side sweep + export macro (i_field_good_sweep.mcr, WinWrap Basic)
 docs/exchange-format.md   spec of the CST -> Blender sweep dataset
 scripts/build_addon.py    bundles core into the installable add-on zip
 tests/                    pytest; tests/data/ holds small sample exports
@@ -57,9 +57,14 @@ examples/
 
 ## Conventions
 
+- **Naming:** the project is **i-field-good**. Python package / Blender extension id:
+  `i_field_good` (no hyphens possible). Files and identifiers on disk use `i-field-good`
+  (format `i-field-good-sweep`, `.i-field-good_cache/`). Never call it "blendwave"
+  (earlier working name; only kept for reading old datasets and macro settings).
+
 - **Exchange format:** a sweep dataset folder = `manifest.json` + one folder per run
   (Touchstone, STL, CST ASCII field). Spec: `docs/exchange-format.md`. The add-on
-  converts ASCII once into `.npz` under `.blendwave_cache/`. Bump `format_version`
+  converts ASCII once into `.npz` under `.i-field-good_cache/`. Bump `format_version`
   on any incompatible change.
 - **E and H fields:** the macro can export both; everything downstream (parser,
   FieldData, Blender attributes, GN) must be generic over the quantity (`E_re`/`E_im`
@@ -93,7 +98,7 @@ pip install -e ".[dev]"          # core + pytest + ruff
 pytest                           # core tests (no Blender needed)
 ruff check . && ruff format .
 pip install bpy                  # optional: headless Blender module for add-on smoke tests
-python scripts/build_addon.py    # -> dist/blendwave-<version>.zip
+python scripts/build_addon.py    # -> dist/i_field_good-<version>.zip
 ```
 
 Visual results can't be judged in the cloud VM. When a change affects how things

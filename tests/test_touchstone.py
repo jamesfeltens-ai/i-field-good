@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from blendwave.io.touchstone import read_touchstone
+from i_field_good.io.touchstone import read_touchstone
 
 
 def test_real_cst_file(sweep1d):

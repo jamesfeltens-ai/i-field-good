@@ -4,8 +4,8 @@ import shutil
 import numpy as np
 import pytest
 
-from blendwave.sparams import nearest_freq_index, s_ij
-from blendwave.sweep import SweepDataset
+from i_field_good.sparams import nearest_freq_index, s_ij
+from i_field_good.sweep import SweepDataset
 
 
 def test_cube_2d(sweep2d):

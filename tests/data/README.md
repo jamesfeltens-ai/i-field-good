@@ -2,7 +2,7 @@
 
 ## `waveguide_sweep_2/`
 
-Real output of `cst_macros/blendwave_sweep.mcr` (CST 2026, frequency-domain solver),
+Real output of `cst_macros/i_field_good_sweep.mcr` (CST 2026, frequency-domain solver),
 written by macro 0.1.1 on 2026-12-11. The model is a straight rectangular waveguide
 (PEC wall 0.5 mm, b = 1.88 mm, length 10 mm, 2 ports). The sweep covers `a` = 3.75,
 3.755 and 3.76 mm, with an E-field monitor at 60 GHz.

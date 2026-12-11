@@ -7,8 +7,8 @@ from pathlib import Path
 
 import numpy as np
 
-from blendwave.io.manifest import Manifest, RunEntry, RunInfo, load_manifest, load_run
-from blendwave.io.touchstone import Touchstone, read_touchstone
+from i_field_good.io.manifest import Manifest, RunEntry, RunInfo, load_manifest, load_run
+from i_field_good.io.touchstone import Touchstone, read_touchstone
 
 
 @dataclass

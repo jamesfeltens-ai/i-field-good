@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from blendwave.sparams import group_delay, nearest_freq_index, phase_deg, s_ij, to_db
-from blendwave.sweep import SweepDataset
+from i_field_good.sparams import group_delay, nearest_freq_index, phase_deg, s_ij, to_db
+from i_field_good.sweep import SweepDataset
 
 C0 = 299_792_458.0
 

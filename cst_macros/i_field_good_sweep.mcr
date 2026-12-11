@@ -1,6 +1,6 @@
 '#Language "WWB-COM"
 '
-' blendwave_sweep.mcr  -  CST Studio Suite macro (i-field-good / blendwave)
+' i_field_good_sweep.mcr  -  CST Studio Suite macro (i-field-good)
 '
 ' Runs a sweep over one or two model parameters and exports, for every run:
 '   - S-parameters as Touchstone           runs\r0000\sparams.s2p
@@ -9,7 +9,7 @@
 ' plus manifest.json describing the whole sweep. Format: docs/exchange-format.md
 '
 ' The dataset folder is created next to the .cst file:  <project>_<dataset name>\
-' Dialog settings are remembered in <project>_blendwave.ini next to the .cst file.
+' Dialog settings are remembered in <project>_i-field-good.ini next to the .cst file.
 '
 ' Resume: run the macro again with the same settings and dataset name; finished
 '         runs are skipped.
@@ -19,7 +19,7 @@
 Option Explicit
 
 Const FORMAT_VERSION As Integer = 1
-Const MACRO_VERSION As String = "0.1.3"
+Const MACRO_VERSION As String = "0.1.4"
 
 ' ---- dialog settings as text (persisted in the .ini file) ----
 Dim sPar1 As String, sStart1 As String, sStop1 As String, sPts1 As String
@@ -81,7 +81,7 @@ Sub Main
 	gOutDir = gProjDir & "\" & gProjName & "_" & SafeName(Trim(sDataset))
 	If Not PrepareOutput() Then Exit Sub
 
-	LogLine "blendwave sweep macro " & MACRO_VERSION
+	LogLine "i-field-good sweep macro " & MACRO_VERSION
 	LogLine "project path (GetProjectPath): " & gProjDir & "\" & gProjName
 	LogLine "units: length=" & gLenUnit & ", frequency=" & gFreqUnit
 	LogLine "runs: " & gNRuns & ", field monitors: " & gNMon
@@ -127,7 +127,7 @@ Sub Main
 		"Done: " & nDone & " of " & gNRuns & vbCrLf & _
 		"Failed: " & nFailed & vbCrLf & vbCrLf & _
 		"Output: " & gOutDir & vbCrLf & _
-		"Details: sweep.log in that folder", vbInformation, "blendwave"
+		"Details: sweep.log in that folder", vbInformation, "i-field-good"
 End Sub
 
 
@@ -142,14 +142,14 @@ Function InitProject() As Boolean
 	p = GetProjectPath("Project")
 	On Error GoTo 0
 	If p = "" Then
-		MsgBox "Please save the project first.", vbExclamation, "blendwave"
+		MsgBox "Please save the project first.", vbExclamation, "i-field-good"
 		Exit Function
 	End If
 	If Right(p, 1) = "\" Then p = Left(p, Len(p) - 1)
 	If LCase(Right(p, 4)) = ".cst" Then p = Left(p, Len(p) - 4)
 	k = InStrRev(p, "\")
 	If k = 0 Then
-		MsgBox "Unexpected project path: " & p, vbExclamation, "blendwave"
+		MsgBox "Unexpected project path: " & p, vbExclamation, "i-field-good"
 		Exit Function
 	End If
 	gProjDir = Left(p, k - 1)
@@ -182,7 +182,7 @@ Function CollectParameters() As Boolean
 	Dim n As Long, i As Long, j As Long, cnt As Long, nm As String, dup As Boolean
 	n = GetNumberOfParameters
 	If n <= 0 Then
-		MsgBox "The project has no parameters to sweep.", vbExclamation, "blendwave"
+		MsgBox "The project has no parameters to sweep.", vbExclamation, "i-field-good"
 		Exit Function
 	End If
 	ReDim gParList1(n)
@@ -209,7 +209,7 @@ Function CollectParameters() As Boolean
 	Next
 	On Error GoTo 0
 	If cnt = 0 Then
-		MsgBox "Could not read the parameter names.", vbExclamation, "blendwave"
+		MsgBox "Could not read the parameter names.", vbExclamation, "i-field-good"
 		Exit Function
 	End If
 	ReDim Preserve gParList1(cnt - 1)
@@ -224,7 +224,7 @@ Function CollectParameters() As Boolean
 End Function
 
 Function IniPath() As String
-	IniPath = gProjDir & "\" & gProjName & "_blendwave.ini"
+	IniPath = gProjDir & "\" & gProjName & "_i-field-good.ini"
 End Function
 
 Sub LoadSettings
@@ -244,6 +244,8 @@ Sub LoadSettings
 	sDataset = "sweep": sTestOnly = "1"
 
 	txt = ReadAll(IniPath())
+	' settings saved before the rename (macro <= 0.1.3)
+	If txt = "" Then txt = ReadAll(gProjDir & "\" & gProjName & "_blendwave.ini")
 	If txt <> "" Then
 		lines = Split(txt, vbLf)
 		For i = 0 To UBound(lines)
@@ -292,7 +294,7 @@ End Sub
 
 Sub SaveSettings
 	Dim s As String
-	s = "; blendwave sweep macro settings" & vbCrLf & _
+	s = "; i-field-good sweep macro settings" & vbCrLf & _
 		"par1=" & sPar1 & vbCrLf & "start1=" & sStart1 & vbCrLf & _
 		"stop1=" & sStop1 & vbCrLf & "points1=" & sPts1 & vbCrLf & _
 		"par2=" & sPar2 & vbCrLf & "start2=" & sStart2 & vbCrLf & _
@@ -335,7 +337,7 @@ End Function
 ' =====================================================================
 
 Function ShowDialog() As Boolean
-	Begin Dialog UserDialog 640,448,"blendwave: CST sweep export"
+	Begin Dialog UserDialog 640,448,"i-field-good: CST sweep export"
 		GroupBox 10,7,620,98,"Sweep parameters (values in project units)",.gbSweep
 		Text 40,28,200,14,"Parameter",.tPar
 		Text 250,28,90,14,"Start",.tStart
@@ -503,7 +505,7 @@ Function ValidateSettings() As Boolean
 	If Trim(sDataset) = "" Then msg = msg & "Enter a dataset name." & vbCrLf
 
 	If msg <> "" Then
-		MsgBox msg, vbExclamation, "blendwave: please check"
+		MsgBox msg, vbExclamation, "i-field-good: please check"
 		Exit Function
 	End If
 	BuildRuns
@@ -617,7 +619,7 @@ Function PrepareOutput() As Boolean
 		If NormText(ReadAll(gOutDir & "\sweep_signature.txt")) <> NormText(sig) Then
 			MsgBox "The folder" & vbCrLf & gOutDir & vbCrLf & _
 				"already holds a sweep with different settings." & vbCrLf & _
-				"Choose another dataset name, or move that folder away.", vbExclamation, "blendwave"
+				"Choose another dataset name, or move that folder away.", vbExclamation, "i-field-good"
 			Exit Function
 		End If
 		For i = 0 To gNRuns - 1
@@ -635,7 +637,7 @@ Function PrepareOutput() As Boolean
 	msg = msg & "Field monitors: " & gNMon & vbCrLf & _
 		"Units: " & gLenUnit & ", " & gFreqUnit & vbCrLf & vbCrLf & _
 		"Output folder:" & vbCrLf & gOutDir & vbCrLf & vbCrLf & "Start?"
-	If MsgBox(msg, vbOKCancel + vbQuestion, "blendwave") <> vbOK Then Exit Function
+	If MsgBox(msg, vbOKCancel + vbQuestion, "i-field-good") <> vbOK Then Exit Function
 
 	EnsureDir gOutDir
 	EnsureDir gOutDir & "\runs"
@@ -1024,7 +1026,7 @@ End Sub
 Sub WriteManifest
 	Dim s As String, i As Long
 	s = "{" & vbCrLf & _
-		"  ""format"": ""blendwave-sweep""," & vbCrLf & _
+		"  ""format"": ""i-field-good-sweep""," & vbCrLf & _
 		"  ""format_version"": " & FORMAT_VERSION & "," & vbCrLf & _
 		"  ""macro_version"": " & JsonStr(MACRO_VERSION) & "," & vbCrLf & _
 		"  ""updated"": " & JsonStr(IsoNow()) & "," & vbCrLf & _
@@ -1183,7 +1185,7 @@ Sub LogLine(s As String)
 	Print #f, IsoNow() & "  " & s
 	Close #f
 	On Error Resume Next
-	ReportInformationToWindow "blendwave: " & s
+	ReportInformationToWindow "i-field-good: " & s
 	Err.Clear
 	On Error GoTo 0
 End Sub

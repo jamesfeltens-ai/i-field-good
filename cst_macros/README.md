@@ -1,6 +1,6 @@
 # CST macros
 
-## `blendwave_sweep.mcr`: sweep and export
+## `i_field_good_sweep.mcr`: sweep and export
 
 Runs a sweep over one or two model parameters. For every run it exports
 S-parameters (Touchstone), every solid as STL, and E- and/or H-field monitors
@@ -10,7 +10,7 @@ described in [`docs/exchange-format.md`](../docs/exchange-format.md).
 ### Running it
 
 1. Save the CST project.
-2. Open `blendwave_sweep.mcr` in CST's macro editor (CST only opens `.mcr` and
+2. Open `i_field_good_sweep.mcr` in CST's macro editor (CST only opens `.mcr` and
    `.mcs` files) and press **Run (F5)**. No copy-pasting needed.
 3. Fill in the dialog:
    - **Sweep parameters:** pick parameter 1 (and optionally 2) from the project's
@@ -29,7 +29,7 @@ described in [`docs/exchange-format.md`](../docs/exchange-format.md).
      for the first try.
 4. Confirm the summary box. CST then rebuilds, solves and exports run by run.
 
-Settings are saved in `<project>_blendwave.ini` next to the `.cst` file and are
+Settings are saved in `<project>_i-field-good.ini` next to the `.cst` file and are
 filled in again the next time.
 
 - **Resume:** run the macro again with the same settings and dataset name.

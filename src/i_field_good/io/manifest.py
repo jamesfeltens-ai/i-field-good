@@ -14,9 +14,10 @@ from typing import Any
 
 import numpy as np
 
-from blendwave.units import freq_to_hz, length_to_m
+from i_field_good.units import freq_to_hz, length_to_m
 
-FORMAT_NAME = "blendwave-sweep"
+FORMAT_NAME = "i-field-good-sweep"
+LEGACY_FORMAT_NAMES = {"blendwave-sweep"}  # macro <= 0.1.3, before the rename
 SUPPORTED_VERSIONS = {1}
 RUN_STATUSES = {"pending", "running", "done", "failed"}
 
@@ -127,8 +128,8 @@ def load_manifest(path: str | Path) -> Manifest:
         path = path / "manifest.json"
     data = json.loads(path.read_text(encoding="utf-8"))
 
-    if data.get("format") != FORMAT_NAME:
-        raise ValueError(f"{path}: not a {FORMAT_NAME} manifest")
+    if data.get("format") not in {FORMAT_NAME, *LEGACY_FORMAT_NAMES}:
+        raise ValueError(f"{path}: not an {FORMAT_NAME} manifest")
     version = data.get("format_version")
     if version not in SUPPORTED_VERSIONS:
         raise ValueError(f"{path}: format_version {version} is not supported")
