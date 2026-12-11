@@ -120,6 +120,9 @@ Rules:
 - **Touchstone** (`.s2p` for the current 2-port models). Normalised to the port
   impedance (CST's `Renormalize False`). The reader takes frequency unit, format
   (RI / MA / DB) and reference impedance from the `#` option line; nothing is assumed.
+  Note: CST still writes `R 50` in the option line and says in a comment
+  (`! S-Parameters are not renormalized. Unphysical impedance of 50 ...`) that the
+  value is meaningless. The reader must not renormalise to 50 Ω.
 - **STL**: one file per solid, exported with `ScaleToUnit`, i.e. in model units; the
   scale comes from `manifest.units.length`. The material per solid is in `run.json`,
   so Blender can style metal and dielectric differently.

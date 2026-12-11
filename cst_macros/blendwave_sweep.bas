@@ -19,7 +19,7 @@
 Option Explicit
 
 Const FORMAT_VERSION As Integer = 1
-Const MACRO_VERSION As String = "0.1.0"
+Const MACRO_VERSION As String = "0.1.1"
 
 ' ---- dialog settings as text (persisted in the .ini file) ----
 Dim sPar1 As String, sStart1 As String, sStop1 As String, sPts1 As String
@@ -811,16 +811,7 @@ Function ExportGeometry(d As String) As Boolean
 			mat = Solid.GetMaterialNameForShape(nm)
 			Err.Clear
 			fn = SafeName(nm) & ".stl"
-			With STL
-				.Reset
-				.FileName d & "\geometry\" & fn
-				.Name nm
-				.ScaleToUnit True
-				.Write
-			End With
-			e = ""
-			If Err.Number <> 0 Then e = Err.Description
-			Err.Clear
+			e = ExportStl(nm, d & "\geometry\" & fn)
 			If Dir(d & "\geometry\" & fn) = "" Then
 				AddWarn "STL export failed for " & nm & IIf(e <> "", ": " & e, "")
 				ok = False
@@ -896,6 +887,48 @@ Function ExportFields(d As String) As Boolean
 		Next
 	Next
 	ExportFields = ok
+End Function
+
+' Exports one solid ("component:solid", component may contain "/") as STL.
+' CST wants component and solid name separately (confirmed with CST 2026:
+' .Name "comp:solid" gives "Invalid shape name"). Fallback: select the solid in
+' the navigation tree and export the selection. Returns the last error text.
+Function ExportStl(fullName As String, target As String) As String
+	Dim k As Long, comp As String, sol As String, e As String
+	k = InStrRev(fullName, ":")
+	If k > 0 Then
+		comp = Left(fullName, k - 1)
+		sol = Mid(fullName, k + 1)
+	Else
+		comp = ""
+		sol = fullName
+	End If
+	e = ""
+	On Error Resume Next
+	With STL
+		.Reset
+		.FileName target
+		.Component comp
+		.Name sol
+		.ScaleToUnit True
+		.Write
+	End With
+	If Err.Number <> 0 Then e = Err.Description
+	Err.Clear
+	If Dir(target) = "" Then
+		LogLine "  STL via component/name failed (" & e & "), trying tree selection"
+		SelectTreeItem "Components\" & Replace(comp, "/", "\") & "\" & sol
+		With STL
+			.Reset
+			.FileName target
+			.ScaleToUnit True
+			.Write
+		End With
+		If Err.Number <> 0 Then e = e & " / " & Err.Description
+		Err.Clear
+	End If
+	On Error GoTo 0
+	ExportStl = e
 End Function
 
 ' Returns the result-tree items of one monitor (one per excitation), separated by vbLf.

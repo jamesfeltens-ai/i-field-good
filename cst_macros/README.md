@@ -54,15 +54,18 @@ a small model and send back:
    or Blender (units!).
 6. Any error box, with its exact text and the line number the editor shows.
 
-Calls to confirm (they're the likeliest to need fixing):
+Status of the CST calls, from James' first test (CST 2026, macro 0.1.0):
 
-| What | Call used |
-|------|-----------|
-| project folder | `GetProjectPath("Project")` → path without `.cst` |
-| units | `Units.GetGeometryUnit`, `Units.GetFrequencyUnit` |
-| parameter list | `GetNumberOfParameters`, `GetParameterName(i)` |
-| solver run | `Solver.Start` / `FDSolver.Start` |
-| Touchstone | `TOUCHSTONE.Write` (file name gets `.s2p` added?) |
-| solids | `Solid.GetNumberOfShapes`, `Solid.GetNameOfShapeFromIndex`, `STL.Write` with `.ScaleToUnit True` |
-| field results | `Resulttree.GetFirstChildName` / `GetNextItemName` under `2D/3D Results\E-Field` |
-| field export | `ASCIIExport` with `.Mode "FixedNumber"`, `.StepX/Y/Z` as point counts, `.SetSubvolume` |
+| What | Call used | Status |
+|------|-----------|--------|
+| project folder | `GetProjectPath("Project")` → path without `.cst` | works |
+| units | `Units.GetGeometryUnit`, `Units.GetFrequencyUnit` | works (mm, GHz) |
+| parameter list | `GetNumberOfParameters`, `GetParameterName(i)` | works |
+| monitor creation | `AddToHistory` with `Monitor ... .Create` | works |
+| solver run | `FDSolver.Start` | works; `Solver.Start` (time domain) untested |
+| Touchstone | `TOUCHSTONE.Write` (adds `.s2p`, writes MA format, GHz) | works |
+| solids | `Solid.GetNumberOfShapes`, `Solid.GetNameOfShapeFromIndex` | works |
+| STL | `STL.Write` with `.Name "comp:solid"` | **failed** ("Invalid shape name"); 0.1.1 uses `.Component` + `.Name`, untested |
+| field results | `Resulttree.GetFirstChildName` / `GetNextItemName` | works (finds `[1]`, `[2]`) |
+| field export | `ASCIIExport`, `.Mode "FixedNumber"`, `.StepX/Y/Z` = point counts | works (60×30×120 grid, x fastest) |
+| field box | `.UseSubvolume`, `.SetSubvolume` | untested |
